@@ -1,15 +1,23 @@
 import React, { FC } from "react";
 import { View, Text, StyleSheet, Button } from "react-native";
 
+import { useNavigateDetail } from "../../hooks";
 import { PostImage as PostImageTypes } from "../../types";
 
-const PostImage: FC<PostImageTypes> = ({ title, date }) => {
+const PostImage: FC<PostImageTypes> = ({ title, date, url, explanation }) => {
+  const { onNavigateDetail: handleViewPress } = useNavigateDetail({
+    title,
+    date,
+    url,
+    explanation,
+  });
+
   return (
     <View style={style.container}>
       <Text style={style.title}>{title}</Text>
       <Text style={style.date}>{date}</Text>
       <View style={style.button}>
-        <Button title="View" />
+        <Button title="View" onPress={handleViewPress} />
       </View>
     </View>
   );

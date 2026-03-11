@@ -1,9 +1,17 @@
 import React, { FC } from "react";
 import { View, Text, StyleSheet, Button, Image } from "react-native";
 
+import { useNavigateDetail } from "../../hooks";
 import { PostImage } from "../../types";
 
-const TodayImage: FC<PostImage> = ({ title, url, date }) => {
+const TodayImage: FC<PostImage> = ({ title, url, date, explanation }) => {
+  const { onNavigateDetail: handleViewPress } = useNavigateDetail({
+    title,
+    url,
+    date,
+    explanation,
+  });
+
   return (
     <View style={styles.container}>
       <View style={styles.imageContainer}>
@@ -11,7 +19,7 @@ const TodayImage: FC<PostImage> = ({ title, url, date }) => {
       </View>
       <Text style={styles.title}>{title}</Text>
       <Text style={styles.date}>{date}</Text>
-      <Button title="View Image" />
+      <Button title="View Image" onPress={handleViewPress} />
     </View>
   );
 };
