@@ -1,4 +1,7 @@
-import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import {
+  NativeStackNavigationProp,
+  NativeStackScreenProps,
+} from "@react-navigation/native-stack";
 
 export type PostImage = {
   copyright?: string;
@@ -20,3 +23,8 @@ export type PostImageNavigationProps = NativeStackNavigationProp<
   RootStackParams,
   "Detail"
 >;
+
+export type PostImageRouteProps = NativeStackScreenProps<
+  RootStackParams,
+  "Detail"
+>["route"];
